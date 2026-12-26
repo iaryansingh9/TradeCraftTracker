@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="512"
+    android:viewportHeight="512">
+
+    <group
+        android:pivotX="256"
+        android:pivotY="256"
+        android:scaleX="0.72"
+        android:scaleY="0.72">
+
+        <!-- Precision Hexagon Shield -->
+        <path
+            android:fillColor="#0B1327"
+            android:pathData="M256,78 L402,152 L402,316 C402,378 326,418 256,436 C186,418 110,378 110,316 L110,152 Z"
+            android:strokeLineJoin="round"
+            android:strokeWidth="12">
+            <aapt:attr name="android:strokeColor">
+                <gradient
+                    android:endX="395"
+                    android:endY="120"
+                    android:startX="120"
+                    android:startY="390"
+                    android:type="linear">
+                    <item android:color="#FF0EA5E9" android:offset="0" />
+                    <item android:color="#FF10B981" android:offset="0.55" />
+                    <item android:color="#FF34D399" android:offset="1" />
+                </gradient>
+            </aapt:attr>
+        </path>
+
+        <!-- Candlestick Pillars -->
+        <path
+            android:fillColor="#172542"
+            android:pathData="M171,252h8a7,7 0 0,1 7,7v54a7,7 0 0,1 -7,7h-8a7,7 0 0,1 -7,-7v-54a7,7 0 0,1 7,-7z"
+            android:strokeColor="#6638BDF8"
+            android:strokeWidth="3" />
+        <path
+            android:fillColor="#172542"
+            android:pathData="M223,224h8a7,7 0 0,1 7,7v82a7,7 0 0,1 -7,7h-8a7,7 0 0,1 -7,-7v-82a7,7 0 0,1 7,-7z"
+            android:strokeColor="#8038BDF8"
+            android:strokeWidth="3" />
+        <path
+            android:fillColor="#172542"
+            android:pathData="M275,236h8a7,7 0 0,1 7,7v70a7,7 0 0,1 -7,7h-8a7,7 0 0,1 -7,-7v-70a7,7 0 0,1 7,-7z"
+            android:strokeColor="#8010B981"
+            android:strokeWidth="3" />
+        <path
+            android:fillColor="#0F292E"
+            android:pathData="M327,190h8a7,7 0 0,1 7,7v116a7,7 0 0,1 -7,7h-8a7,7 0 0,1 -7,-7v-116a7,7 0 0,1 7,-7z"
+            android:strokeColor="#A634D399"
+            android:strokeWidth="3" />
+
+        <!-- Precision T Craft Mark -->
+        <path
+            android:pathData="M164,156 L260,156 M212,156 L212,212"
+            android:strokeLineCap="round"
+            android:strokeWidth="20">
+            <aapt:attr name="android:strokeColor">
+                <gradient
+                    android:endX="275"
+                    android:endY="235"
+                    android:startX="150"
+                    android:startY="145"
+                    android:type="linear">
+                    <item android:color="#FF7DD3FC" android:offset="0" />
+                    <item android:color="#FF0284C7" android:offset="1" />
+                </gradient>
+            </aapt:attr>
+        </path>
+
+        <!-- Ascending Breakout Trend Line -->
+        <path
+            android:pathData="M156,320 L216,268 L266,290 L348,184"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeWidth="20">
+            <aapt:attr name="android:strokeColor">
+                <gradient
+                    android:endX="395"
+                    android:endY="120"
+                    android:startX="120"
+                    android:startY="390"
+                    android:type="linear">
+                    <item android:color="#FF0EA5E9" android:offset="0" />
+                    <item android:color="#FF10B981" android:offset="0.55" />
+                    <item android:color="#FF34D399" android:offset="1" />
+                </gradient>
+            </aapt:attr>
+        </path>
+
+        <!-- Arrow Tip -->
+        <path
+            android:pathData="M312,182 L352,178 L349,218"
+            android:strokeColor="#34D399"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeWidth="20" />
+    </group>
+</vector>

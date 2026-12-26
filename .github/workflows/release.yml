@@ -1,0 +1,55 @@
+name: Publish Release Assets
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to create or update"
+        required: true
+        default: "v2.0.0"
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Create or update GitHub Release with binaries
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ]; then
+            TAG="${{ inputs.tag }}"
+          fi
+          NOTES="100% Offline Trading Discipline & Performance Journal for Android, Windows, and Linux.
+
+          ### Downloads
+          - **Android (7.0+)**: \`TradeCraftTracker-android-debug.apk\`
+          - **Windows (64-bit)**: \`TradeCraftTracker-windows-amd64.exe\`
+          - **Linux (64-bit)**: \`TradeCraftTracker-linux-amd64\`
+          - **Any Browser (Offline)**: \`TradeCraftTracker.html\`"
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" \
+              dist/TradeCraftTracker-android-debug.apk \
+              dist/TradeCraftTracker-windows-amd64.exe \
+              dist/TradeCraftTracker-linux-amd64 \
+              desktop/TradeCraftTracker.html \
+              --clobber
+          else
+            gh release create "$TAG" \
+              dist/TradeCraftTracker-android-debug.apk \
+              dist/TradeCraftTracker-windows-amd64.exe \
+              dist/TradeCraftTracker-linux-amd64 \
+              desktop/TradeCraftTracker.html \
+              --title "Trade Craft Tracker $TAG (Android, Windows & Linux)" \
+              --notes "$NOTES"
+          fi
