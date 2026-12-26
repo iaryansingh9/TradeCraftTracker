@@ -12,92 +12,71 @@
         android:scaleX="0.72"
         android:scaleY="0.72">
 
-        <!-- Precision Hexagon Shield -->
+        <!-- Hexagon Tracking Shield -->
         <path
-            android:fillColor="#0B1327"
-            android:pathData="M256,78 L402,152 L402,316 C402,378 326,418 256,436 C186,418 110,378 110,316 L110,152 Z"
+            android:fillColor="#091224"
+            android:pathData="M256,72 L412,162 L412,350 L256,440 L100,350 L100,162 Z"
             android:strokeLineJoin="round"
-            android:strokeWidth="12">
+            android:strokeWidth="14">
             <aapt:attr name="android:strokeColor">
                 <gradient
-                    android:endX="395"
-                    android:endY="120"
-                    android:startX="120"
-                    android:startY="390"
+                    android:endX="416"
+                    android:endY="96"
+                    android:startX="96"
+                    android:startY="416"
                     android:type="linear">
                     <item android:color="#FF0EA5E9" android:offset="0" />
-                    <item android:color="#FF10B981" android:offset="0.55" />
                     <item android:color="#FF34D399" android:offset="1" />
                 </gradient>
             </aapt:attr>
         </path>
 
-        <!-- Candlestick Pillars -->
+        <!-- Candlestick 1 (Sky) -->
         <path
-            android:fillColor="#172542"
-            android:pathData="M171,252h8a7,7 0 0,1 7,7v54a7,7 0 0,1 -7,7h-8a7,7 0 0,1 -7,-7v-54a7,7 0 0,1 7,-7z"
-            android:strokeColor="#6638BDF8"
-            android:strokeWidth="3" />
-        <path
-            android:fillColor="#172542"
-            android:pathData="M223,224h8a7,7 0 0,1 7,7v82a7,7 0 0,1 -7,7h-8a7,7 0 0,1 -7,-7v-82a7,7 0 0,1 7,-7z"
-            android:strokeColor="#8038BDF8"
-            android:strokeWidth="3" />
-        <path
-            android:fillColor="#172542"
-            android:pathData="M275,236h8a7,7 0 0,1 7,7v70a7,7 0 0,1 -7,7h-8a7,7 0 0,1 -7,-7v-70a7,7 0 0,1 7,-7z"
-            android:strokeColor="#8010B981"
-            android:strokeWidth="3" />
-        <path
-            android:fillColor="#0F292E"
-            android:pathData="M327,190h8a7,7 0 0,1 7,7v116a7,7 0 0,1 -7,7h-8a7,7 0 0,1 -7,-7v-116a7,7 0 0,1 7,-7z"
-            android:strokeColor="#A634D399"
-            android:strokeWidth="3" />
-
-        <!-- Precision T Craft Mark -->
-        <path
-            android:pathData="M164,156 L260,156 M212,156 L212,212"
+            android:pathData="M188,212 L188,328"
+            android:strokeColor="#38BDF8"
             android:strokeLineCap="round"
-            android:strokeWidth="20">
-            <aapt:attr name="android:strokeColor">
-                <gradient
-                    android:endX="275"
-                    android:endY="235"
-                    android:startX="150"
-                    android:startY="145"
-                    android:type="linear">
-                    <item android:color="#FF7DD3FC" android:offset="0" />
-                    <item android:color="#FF0284C7" android:offset="1" />
-                </gradient>
-            </aapt:attr>
-        </path>
-
-        <!-- Ascending Breakout Trend Line -->
+            android:strokeWidth="10" />
         <path
-            android:pathData="M156,320 L216,268 L266,290 L348,184"
-            android:strokeLineCap="round"
-            android:strokeLineJoin="round"
-            android:strokeWidth="20">
-            <aapt:attr name="android:strokeColor">
-                <gradient
-                    android:endX="395"
-                    android:endY="120"
-                    android:startX="120"
-                    android:startY="390"
-                    android:type="linear">
-                    <item android:color="#FF0EA5E9" android:offset="0" />
-                    <item android:color="#FF10B981" android:offset="0.55" />
-                    <item android:color="#FF34D399" android:offset="1" />
-                </gradient>
-            </aapt:attr>
-        </path>
+            android:fillColor="#0284C7"
+            android:pathData="M180,240h16a10,10 0 0,1 10,10v40a10,10 0 0,1 -10,10h-16a10,10 0 0,1 -10,-10v-40a10,10 0 0,1 10,-10z" />
 
-        <!-- Arrow Tip -->
+        <!-- Candlestick 2 (Emerald) -->
         <path
-            android:pathData="M312,182 L352,178 L349,218"
+            android:pathData="M256,176 L256,308"
             android:strokeColor="#34D399"
             android:strokeLineCap="round"
+            android:strokeWidth="10" />
+        <path
+            android:fillColor="#10B981"
+            android:pathData="M248,204h16a10,10 0 0,1 10,10v52a10,10 0 0,1 -10,10h-16a10,10 0 0,1 -10,-10v-52a10,10 0 0,1 10,-10z" />
+
+        <!-- Candlestick 3 (Mint Emerald) -->
+        <path
+            android:pathData="M324,144 L324,280"
+            android:strokeColor="#34D399"
+            android:strokeLineCap="round"
+            android:strokeWidth="10" />
+        <path
+            android:fillColor="#34D399"
+            android:pathData="M316,164h16a10,10 0 0,1 10,10v60a10,10 0 0,1 -10,10h-16a10,10 0 0,1 -10,-10v-60a10,10 0 0,1 10,-10z" />
+
+        <!-- White Precision Tracking Line -->
+        <path
+            android:pathData="M136,340 L216,276 L272,300 L372,168"
+            android:strokeColor="#F8FAFC"
+            android:strokeLineCap="round"
             android:strokeLineJoin="round"
-            android:strokeWidth="20" />
+            android:strokeWidth="14" />
+
+        <!-- Beacon Glow & Node -->
+        <path
+            android:fillColor="#3D34D399"
+            android:pathData="M372,168m-26,0a26,26 0 1,0 52,0a26,26 0 1,0 -52,0" />
+        <path
+            android:fillColor="#34D399"
+            android:pathData="M372,168m-19,0a19,19 0 1,0 38,0a19,19 0 1,0 -38,0"
+            android:strokeColor="#F8FAFC"
+            android:strokeWidth="6" />
     </group>
 </vector>
