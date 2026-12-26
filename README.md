@@ -10,13 +10,15 @@
 ## Features
 
 - **100% Offline & Private** — Runs completely on-device across **Android**, **Windows**, and **Linux** (the Android APK declares zero `INTERNET` permission).
-- **Customizable Trading Rules Engine** — Switch between **Custom Rules** and **Manual Only** mode. Configure:
+- **Customizable Trading Rules & Full-Screen Breach Alerts** — Switch between **Custom Rules** and **Manual Only** mode. Configure:
   - Max Trades / Day
   - Max Losses / Day (Stop-Loss count & buffer alerts)
   - Target Wins / Day
   - Max Daily Loss (USD) and Daily Profit Target (USD)
   - Max Stake / Trade (USD) with live stake warning
-  - **Warn Only** vs **Strict Lock** enforcement + personal discipline note
+  - **Multiple Written Rules**: Type & save your own personal checklist rules (shown on the main banner and alerts)
+  - **Full-Screen Breach & Overtrade Warning Overlay**: Pops up across the entire screen whenever a loss limit, win target, max trades, or stake rule is reached/breached, with customizable Hinglish/English warning headlines & messages
+  - **Warn Only** vs **Strict Lock** enforcement
 - **Exact Live Clock + Manual Time & Session Tagging** — Live ticking clock captures the exact timestamp when you log a trade, or toggle to **Manual** mode to backdate trades. Automatically tags each trade as `Morning`, `Afternoon`, `Evening`, or `Night`.
 - **Prominent Capital Control ("Set Capital")** — Quick-tap capital presets (`$50`, `$100`, `$200`, `$500`, `$1000`) or custom starting capital with instant recalculation across KPIs and balance curves.
 - **Dark Mode & Light Mode** — Instant theme switch persisted locally and synced with Android's status/navigation bars.
@@ -36,9 +38,10 @@
   <img src="screenshots/desktop-light.png" width="49%" alt="Desktop Light Mode" />
 </p>
 
-### Custom Rules Configuration
-<p align="center">
-  <img src="screenshots/rules-modal.png" width="72%" alt="Customize Trading Rules Modal" />
+### Custom Rules & Full-Screen Breach Warning Overlay
+<p float="left">
+  <img src="screenshots/rules-modal.png" width="49%" alt="Customize Trading Rules Modal" />
+  <img src="screenshots/breach-alert.png" width="49%" alt="Full-Screen Rule Breach Warning" />
 </p>
 
 ### Android Mobile — Dark, Analytics & Light Mode

@@ -753,6 +753,250 @@
       font-size: 13px;
     }
 
+    .custom-rules-banner {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--input);
+      border: 1px dashed var(--border-strong);
+      font-size: 11px;
+      color: var(--text);
+    }
+    .custom-rules-banner-title {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--sky-text);
+      margin-bottom: 2px;
+    }
+    .custom-rule-line {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      line-height: 1.35;
+    }
+    .custom-rule-num {
+      color: var(--emerald-text);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .typed-rule-add-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .typed-rule-add-row input[type="text"] {
+      flex: 1;
+      min-height: 38px;
+      padding: 7px 10px;
+      font-size: 12px;
+    }
+    .typed-rules-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 140px;
+      overflow-y: auto;
+    }
+    .typed-rule-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: var(--card-2);
+      border: 1px solid var(--border-strong);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .typed-rule-item span {
+      word-break: break-word;
+      line-height: 1.35;
+    }
+    .warn-edit-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 10px;
+      border-radius: 12px;
+      background: var(--input);
+      border: 1px solid var(--border);
+    }
+    .warn-edit-group input[type="text"],
+    .warn-edit-group textarea {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-strong);
+      font-family: inherit;
+      outline: none;
+    }
+    .warn-edit-group textarea {
+      resize: vertical;
+      min-height: 46px;
+    }
+
+    /* Full-Screen Rule Breach / Stop-Trading Alert Overlay */
+    .alert-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background: rgba(2, 6, 23, 0.88);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .alert-overlay.open { display: flex; }
+    .alert-card {
+      width: 100%;
+      max-width: 460px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--card);
+      border-radius: 22px;
+      padding: 24px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 13px;
+      border: 2.5px solid var(--rose);
+      box-shadow: 0 0 48px rgba(225, 29, 72, 0.38), 0 24px 50px rgba(0, 0, 0, 0.65);
+    }
+    .alert-card.overtrade {
+      border-color: var(--amber-text);
+      box-shadow: 0 0 48px rgba(251, 191, 36, 0.32), 0 24px 50px rgba(0, 0, 0, 0.65);
+    }
+    .alert-card.goal {
+      border-color: var(--emerald-hover);
+      box-shadow: 0 0 48px rgba(16, 185, 129, 0.32), 0 24px 50px rgba(0, 0, 0, 0.65);
+    }
+    .alert-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      background: var(--rose-soft);
+      border: 2px solid var(--rose-border);
+    }
+    .alert-card.overtrade .alert-icon {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+    }
+    .alert-card.goal .alert-icon {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+    }
+    .alert-badge {
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--rose-soft);
+      color: var(--rose-text);
+      border: 1px solid var(--rose-border);
+    }
+    .alert-card.overtrade .alert-badge {
+      background: var(--amber-soft);
+      color: var(--amber-text);
+      border-color: var(--amber-border);
+    }
+    .alert-card.goal .alert-badge {
+      background: var(--emerald-soft);
+      color: var(--emerald-text);
+      border-color: var(--emerald-border);
+    }
+    .alert-title {
+      font-size: 24px;
+      font-weight: 900;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: var(--rose-text);
+      text-transform: uppercase;
+    }
+    @media (min-width: 600px) {
+      .alert-title { font-size: 28px; }
+    }
+    .alert-card.overtrade .alert-title { color: var(--amber-text); }
+    .alert-card.goal .alert-title { color: var(--emerald-text); }
+    .alert-msg {
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--text-strong);
+    }
+    .alert-reason {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: var(--input);
+      border: 1px solid var(--border-strong);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .alert-written {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--input);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .alert-actions {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .btn-alert-stop {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: var(--rose);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .alert-card.overtrade .btn-alert-stop,
+    .alert-card.goal .btn-alert-stop {
+      background: var(--emerald);
+    }
+    .alert-sub-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .alert-sub-actions button {
+      flex: 1 1 130px;
+      padding: 10px 12px;
+    }
+
     .toast {
       display: none;
       position: fixed;
@@ -808,9 +1052,7 @@
         <div>
           <div class="title-row">
             <span class="title">Trade Craft Tracker</span>
-            <span class="badge-offline">100% Offline</span>
           </div>
-          <div class="subtitle">Custom discipline rules • Live clock journal • Android, Windows &amp; Linux</div>
         </div>
       </div>
 
@@ -848,6 +1090,7 @@
         </div>
       </div>
       <div id="ruleChipsRow" class="rule-chips"></div>
+      <div id="customWrittenRulesBanner" class="custom-rules-banner hidden"></div>
     </section>
 
     <!-- Top KPIs -->
@@ -1115,11 +1358,33 @@
         </div>
         <label class="rule-check-label" style="padding:4px 2px;">
           <input id="ruleStrictBlock" type="checkbox" />
-          Strict Lock (block logging if a limit is reached)
+          Strict Lock (block trade when rule is breached)
         </label>
-        <div>
-          <label class="field-label" for="ruleCustomNote">Personal Rule Note (Optional)</label>
-          <input id="ruleCustomNote" type="text" placeholder="e.g. Trade only A+ setups, no revenge trading" />
+
+        <!-- Multiple Custom Written Rules -->
+        <div class="warn-edit-group">
+          <span class="field-label" style="margin-bottom:0;">My Custom Written Rules (Add 2–3+ rules)</span>
+          <div class="typed-rule-add-row">
+            <input id="newCustomRuleInput" type="text" placeholder="Type a rule (e.g. Sirf setup pe trade karo)" />
+            <button id="addCustomRuleBtn" type="button" class="btn-primary">+ Add</button>
+          </div>
+          <div id="writtenRulesList" class="typed-rules-list"></div>
+        </div>
+
+        <!-- Customizable Full-Screen Warning Messages -->
+        <div class="warn-edit-group">
+          <span class="field-label" style="margin-bottom:0;">Custom Warning Messages (Editable)</span>
+          <label class="field-label" for="warnLossTitle" style="margin:2px 0 0;">Loss Limit Warning (Title &amp; Message)</label>
+          <input id="warnLossTitle" type="text" placeholder="YOUR LIMIT REACHED — STOP NOW!" />
+          <textarea id="warnLossMsg" placeholder="Aaj ka loss limit poora ho gaya hai — ab ruk jao! Revenge trading mat karo."></textarea>
+
+          <label class="field-label" for="warnOvertradeTitle" style="margin:4px 0 0;">Overtrading / Win Target Warning (Title &amp; Message)</label>
+          <input id="warnOvertradeTitle" type="text" placeholder="STOP OVERTRADING — RUK JAO!" />
+          <textarea id="warnOvertradeMsg" placeholder="Aaj ka target / trade limit poora ho gaya hai! Overtrade mat karo, profit lock karo."></textarea>
+
+          <label class="field-label" for="warnBreachTitle" style="margin:4px 0 0;">Rule Breach Warning (Title &amp; Message)</label>
+          <input id="warnBreachTitle" type="text" placeholder="YOU BREACHED THE RULE — STOP!" />
+          <textarea id="warnBreachMsg" placeholder="Aap apna trading rule tod rahe ho! Overtrade ya zyada risk mat lo — turant ruk jao."></textarea>
         </div>
       </div>
 
@@ -1139,6 +1404,25 @@
       <div class="modal-actions">
         <button id="cancelClearBtn" type="button" class="btn-ghost">Cancel</button>
         <button id="confirmClearBtn" type="button" class="btn-danger">Yes, Clear All</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Rule Breach / Stop-Trading Alert Overlay -->
+  <div id="ruleAlertModal" class="alert-overlay" role="alertdialog" aria-modal="true" aria-labelledby="ruleAlertTitle">
+    <div id="ruleAlertCard" class="alert-card">
+      <div id="ruleAlertIcon" class="alert-icon">🛑</div>
+      <div id="ruleAlertBadge" class="alert-badge">RULE BREACHED</div>
+      <div id="ruleAlertTitle" class="alert-title">YOU BREACHED THE RULE — STOP!</div>
+      <div id="ruleAlertMsg" class="alert-msg">Aaj ka limit reach ho gaya hai — ab ruk jao!</div>
+      <div id="ruleAlertReason" class="alert-reason"></div>
+      <div id="ruleAlertWritten" class="alert-written hidden"></div>
+      <div class="alert-actions">
+        <button id="ruleAlertStopBtn" type="button" class="btn-alert-stop">Okay, Ruk Raha Hoon (Stop Trading)</button>
+        <div class="alert-sub-actions">
+          <button id="ruleAlertEditBtn" type="button" class="btn-ghost">Edit Rules</button>
+          <button id="ruleAlertOverrideBtn" type="button" class="btn-danger-soft hidden">Ignore &amp; Log Anyway</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1165,7 +1449,13 @@
         dailyProfitTarget: 15,
         maxStakeEnabled: false,
         maxStake: 10,
-        customNote: ''
+        customRulesList: [],
+        warnLossTitle: 'YOUR LIMIT REACHED — STOP NOW!',
+        warnLossMsg: 'Aaj ka loss limit poora ho gaya hai — ab ruk jao! Revenge trading mat karo, kal fresh mind se trade karna.',
+        warnOvertradeTitle: 'STOP OVERTRADING — RUK JAO!',
+        warnOvertradeMsg: 'Aaj ka win / trade limit poora ho gaya hai! Overtrade mat karo, profit lock karo aur abhi ruk jao.',
+        warnBreachTitle: 'YOU BREACHED THE RULE — STOP!',
+        warnBreachMsg: 'Aap apna trading rule tod rahe ho! Overtrade ya zyada risk mat lo — turant ruk jao.'
       };
     }
 
@@ -1218,10 +1508,18 @@
     let toastTimer = null;
     let lastCurveValues = [100];
     let modalRuleMode = 'custom';
+    let modalWrittenRules = [];
+    let pendingBreachResult = null;
 
     function mergeRules(raw) {
       const base = defaultRules();
       if (!raw || typeof raw !== 'object') return base;
+      let list = [];
+      if (Array.isArray(raw.customRulesList)) {
+        list = raw.customRulesList.map(x => String(x || '').trim()).filter(Boolean);
+      } else if (typeof raw.customNote === 'string' && raw.customNote.trim()) {
+        list = [raw.customNote.trim()];
+      }
       return {
         mode: raw.mode === 'manual' ? 'manual' : 'custom',
         strictBlock: Boolean(raw.strictBlock),
@@ -1237,7 +1535,13 @@
         dailyProfitTarget: Math.max(0.1, Number(raw.dailyProfitTarget) || base.dailyProfitTarget),
         maxStakeEnabled: Boolean(raw.maxStakeEnabled),
         maxStake: Math.max(0.1, Number(raw.maxStake) || base.maxStake),
-        customNote: typeof raw.customNote === 'string' ? raw.customNote.trim() : ''
+        customRulesList: list,
+        warnLossTitle: typeof raw.warnLossTitle === 'string' && raw.warnLossTitle.trim() ? raw.warnLossTitle.trim() : base.warnLossTitle,
+        warnLossMsg: typeof raw.warnLossMsg === 'string' && raw.warnLossMsg.trim() ? raw.warnLossMsg.trim() : base.warnLossMsg,
+        warnOvertradeTitle: typeof raw.warnOvertradeTitle === 'string' && raw.warnOvertradeTitle.trim() ? raw.warnOvertradeTitle.trim() : base.warnOvertradeTitle,
+        warnOvertradeMsg: typeof raw.warnOvertradeMsg === 'string' && raw.warnOvertradeMsg.trim() ? raw.warnOvertradeMsg.trim() : base.warnOvertradeMsg,
+        warnBreachTitle: typeof raw.warnBreachTitle === 'string' && raw.warnBreachTitle.trim() ? raw.warnBreachTitle.trim() : base.warnBreachTitle,
+        warnBreachMsg: typeof raw.warnBreachMsg === 'string' && raw.warnBreachMsg.trim() ? raw.warnBreachMsg.trim() : base.warnBreachMsg
       };
     }
 
@@ -1440,19 +1744,26 @@
         return {
           level: 'manual',
           text: 'Manual mode — custom rule locks are paused',
-          breachReason: null
+          stopHits: [],
+          goalHits: [],
+          lossHits: [],
+          overtradeHits: [],
+          stakeExceeds: false,
+          preTradeAlert: null
         };
       }
 
-      const stopHits = [];
+      const lossHits = [];
       if (r.maxLossesEnabled && s.todayLosses >= r.maxLosses) {
-        stopHits.push(`${s.todayLosses}/${r.maxLosses} losses reached`);
+        lossHits.push(`${s.todayLosses}/${r.maxLosses} losses reached`);
       }
       if (r.maxDailyLossEnabled && s.todayPnl <= -r.maxDailyLoss + 1e-9) {
-        stopHits.push(`Daily loss limit (-${fmtMoney(r.maxDailyLoss).slice(1)}) reached`);
+        lossHits.push(`Daily loss limit (-${fmtMoney(r.maxDailyLoss).slice(1)}) reached`);
       }
+
+      const tradeCapHits = [];
       if (r.maxTradesEnabled && s.todayTrades >= r.maxTrades) {
-        stopHits.push(`Max ${r.maxTrades} trades/day reached`);
+        tradeCapHits.push(`Max ${r.maxTrades}/${r.maxTrades} trades reached today`);
       }
 
       const goalHits = [];
@@ -1463,36 +1774,62 @@
         goalHits.push(`Target ${s.todayWins}/${r.targetWins} wins hit`);
       }
 
-      let breachReason = null;
-      if (r.strictBlock) {
-        if (r.maxStakeEnabled && amount > r.maxStake) {
-          breachReason = `Blocked by rule: stake exceeds max ${fmtMoney(r.maxStake)}`;
-        } else if (stopHits.length > 0) {
-          breachReason = `Blocked by rule: ${stopHits[0]}`;
-        } else if (goalHits.length > 0) {
-          breachReason = `Target reached (${goalHits[0]}) — adjust rules to continue`;
-        }
+      const stopHits = [...lossHits, ...tradeCapHits];
+      const overtradeHits = [...tradeCapHits, ...goalHits];
+      const stakeExceeds = Boolean(r.maxStakeEnabled && amount > r.maxStake);
+
+      let preTradeAlert = null;
+      if (lossHits.length > 0) {
+        preTradeAlert = {
+          variant: 'danger',
+          icon: '🛑',
+          badge: r.strictBlock ? 'LOCKED • LOSS LIMIT BREACH' : 'RULE BREACH WARNING',
+          title: r.warnBreachTitle,
+          message: r.warnLossMsg,
+          detail: `${lossHits.join(' • ')} | Today: ${s.todayWins}W / ${s.todayLosses}L (${fmtMoney(s.todayPnl, true)})`,
+          allowOverride: !r.strictBlock
+        };
+      } else if (overtradeHits.length > 0) {
+        preTradeAlert = {
+          variant: 'overtrade',
+          icon: '⚠️',
+          badge: r.strictBlock ? 'LOCKED • OVERTRADING STOP' : 'OVERTRADING WARNING',
+          title: r.warnOvertradeTitle,
+          message: r.warnOvertradeMsg,
+          detail: `${overtradeHits.join(' • ')} | Today: ${s.todayWins}W / ${s.todayLosses}L (${fmtMoney(s.todayPnl, true)})`,
+          allowOverride: !r.strictBlock
+        };
+      } else if (stakeExceeds) {
+        preTradeAlert = {
+          variant: 'danger',
+          icon: '⚠️',
+          badge: r.strictBlock ? 'LOCKED • MAX STAKE BREACH' : 'STAKE RULE BREACH',
+          title: r.warnBreachTitle,
+          message: r.warnBreachMsg,
+          detail: `Entered ${fmtMoney(amount)} > Max Stake ${fmtMoney(r.maxStake)}`,
+          allowOverride: !r.strictBlock
+        };
       }
 
       if (stopHits.length > 0) {
         return {
           level: 'red',
           text: `Stop rule triggered: ${stopHits.join(' • ')}`,
-          breachReason
+          stopHits, goalHits, lossHits, overtradeHits, stakeExceeds, preTradeAlert
         };
       }
       if (goalHits.length > 0) {
         return {
           level: 'green',
-          text: `${goalHits.join(' • ')} — lock your profit!`,
-          breachReason
+          text: `${goalHits.join(' • ')} — stop overtrading & lock profit!`,
+          stopHits, goalHits, lossHits, overtradeHits, stakeExceeds, preTradeAlert
         };
       }
       if (s.todayTrades === 0) {
         return {
           level: 'sky',
-          text: r.customNote ? `Ready — ${r.customNote}` : 'Ready — custom rules active for today',
-          breachReason
+          text: r.customRulesList.length > 0 ? `Ready — ${r.customRulesList[0]}` : 'Ready — custom rules active for today',
+          stopHits, goalHits, lossHits, overtradeHits, stakeExceeds, preTradeAlert
         };
       }
 
@@ -1512,11 +1849,38 @@
       return {
         level: 'amber',
         text: hints.length > 0 ? hints.join(' • ') : `Active session (${s.todayTrades} logged today)`,
-        breachReason
+        stopHits, goalHits, lossHits, overtradeHits, stakeExceeds, preTradeAlert
       };
     }
 
-    function logTrade(result) {
+    function openRuleAlert(cfg, tradeResultForOverride = null) {
+      pendingBreachResult = cfg.allowOverride ? tradeResultForOverride : null;
+      const card = document.getElementById('ruleAlertCard');
+      card.className = 'alert-card' + (cfg.variant === 'overtrade' ? ' overtrade' : cfg.variant === 'goal' ? ' goal' : '');
+      document.getElementById('ruleAlertIcon').textContent = cfg.icon || '🛑';
+      document.getElementById('ruleAlertBadge').textContent = cfg.badge || 'RULE ALERT';
+      document.getElementById('ruleAlertTitle').textContent = cfg.title;
+      document.getElementById('ruleAlertMsg').textContent = cfg.message;
+      document.getElementById('ruleAlertReason').textContent = cfg.detail || '';
+
+      const writtenEl = document.getElementById('ruleAlertWritten');
+      if (state.rules.customRulesList.length > 0) {
+        writtenEl.innerHTML = '<div class="custom-rules-banner-title">Your Written Rules</div>' +
+          state.rules.customRulesList.map((rule, idx) =>
+            `<div class="custom-rule-line"><span class="custom-rule-num">${idx + 1}.</span><span>${escapeHtml(rule)}</span></div>`
+          ).join('');
+        writtenEl.classList.remove('hidden');
+      } else {
+        writtenEl.classList.add('hidden');
+        writtenEl.innerHTML = '';
+      }
+
+      const overrideBtn = document.getElementById('ruleAlertOverrideBtn');
+      overrideBtn.classList.toggle('hidden', !cfg.allowOverride);
+      document.getElementById('ruleAlertModal').classList.add('open');
+    }
+
+    function logTrade(result, bypassBreachPrompt = false) {
       const now = getNowParts();
       const date = autoClock ? now.dateStr : (document.getElementById('inputDate').value || now.dateStr);
       let time = autoClock ? now.time24 : (document.getElementById('inputTime').value || now.time24);
@@ -1528,9 +1892,9 @@
       const note = document.getElementById('inputNote').value.trim();
 
       const preStats = computeStats();
-      const ruleEval = evaluateRules(preStats, amount);
-      if (ruleEval.breachReason) {
-        showToast(ruleEval.breachReason);
+      const preEval = evaluateRules(preStats, amount);
+      if (preEval.preTradeAlert && (!bypassBreachPrompt || state.rules.strictBlock)) {
+        openRuleAlert(preEval.preTradeAlert, result);
         return;
       }
 
@@ -1554,6 +1918,42 @@
       saveState();
       render();
       showToast(`${result === 'W' ? 'WIN' : 'LOSS'} @ ${formatDisplayTime(time)} (${fmtMoney(pnl, true)})`);
+
+      const r = state.rules;
+      if (r.mode === 'custom') {
+        const postStats = computeStats();
+        const hitLossCount = r.maxLossesEnabled && preStats.todayLosses < r.maxLosses && postStats.todayLosses >= r.maxLosses;
+        const hitDailyLoss = r.maxDailyLossEnabled && preStats.todayPnl > -r.maxDailyLoss + 1e-9 && postStats.todayPnl <= -r.maxDailyLoss + 1e-9;
+        const hitMaxTrades = r.maxTradesEnabled && preStats.todayTrades < r.maxTrades && postStats.todayTrades >= r.maxTrades;
+        const hitTargetWins = r.targetWinsEnabled && preStats.todayWins < r.targetWins && postStats.todayWins >= r.targetWins;
+        const hitProfitGoal = r.dailyProfitTargetEnabled && preStats.todayPnl < r.dailyProfitTarget - 1e-9 && postStats.todayPnl >= r.dailyProfitTarget - 1e-9;
+
+        if (hitLossCount || hitDailyLoss) {
+          const postEval = evaluateRules(postStats, amount);
+          openRuleAlert({
+            variant: 'danger',
+            icon: '🛑',
+            badge: 'STOP TRADING TODAY',
+            title: r.warnLossTitle,
+            message: r.warnLossMsg,
+            detail: `${postEval.lossHits.join(' • ')} | Today: ${postStats.todayWins}W / ${postStats.todayLosses}L (${fmtMoney(postStats.todayPnl, true)})`,
+            allowOverride: false
+          });
+        } else if (hitTargetWins || hitProfitGoal || hitMaxTrades) {
+          const postEval = evaluateRules(postStats, amount);
+          const reasons = [...postEval.goalHits, ...postEval.overtradeHits];
+          const uniqueReasons = Array.from(new Set(reasons));
+          openRuleAlert({
+            variant: (hitTargetWins || hitProfitGoal) ? 'goal' : 'overtrade',
+            icon: (hitTargetWins || hitProfitGoal) ? '🏆' : '⚠️',
+            badge: 'LIMIT REACHED • LOCK PROFIT',
+            title: r.warnOvertradeTitle,
+            message: r.warnOvertradeMsg,
+            detail: `${uniqueReasons.join(' • ')} | Today: ${postStats.todayWins}W / ${postStats.todayLosses}L (${fmtMoney(postStats.todayPnl, true)})`,
+            allowOverride: false
+          });
+        }
+      }
     }
 
     function deleteTrade(id) {
@@ -1711,19 +2111,32 @@
     function renderRuleChips() {
       const r = state.rules;
       const row = document.getElementById('ruleChipsRow');
+      const writtenBanner = document.getElementById('customWrittenRulesBanner');
+
       if (r.mode === 'manual') {
         row.innerHTML = '<span class="rule-chip">Mode: Manual Only (No Rule Limits)</span>';
-        return;
+      } else {
+        const chips = ['<span class="rule-chip active-chip">Mode: Custom Rules</span>'];
+        if (r.maxTradesEnabled) chips.push(`<span class="rule-chip">Max Trades: ${r.maxTrades}/day</span>`);
+        if (r.maxLossesEnabled) chips.push(`<span class="rule-chip">Stop Loss: ${r.maxLosses}L</span>`);
+        if (r.targetWinsEnabled) chips.push(`<span class="rule-chip">Win Goal: ${r.targetWins}W</span>`);
+        if (r.maxDailyLossEnabled) chips.push(`<span class="rule-chip">Max Loss: ${fmtMoney(r.maxDailyLoss)}</span>`);
+        if (r.dailyProfitTargetEnabled) chips.push(`<span class="rule-chip">Profit Target: ${fmtMoney(r.dailyProfitTarget)}</span>`);
+        if (r.maxStakeEnabled) chips.push(`<span class="rule-chip">Max Stake: ${fmtMoney(r.maxStake)}</span>`);
+        if (r.strictBlock) chips.push('<span class="rule-chip active-chip">Strict Lock ON</span>');
+        row.innerHTML = chips.join('');
       }
-      const chips = ['<span class="rule-chip active-chip">Mode: Custom Rules</span>'];
-      if (r.maxTradesEnabled) chips.push(`<span class="rule-chip">Max Trades: ${r.maxTrades}/day</span>`);
-      if (r.maxLossesEnabled) chips.push(`<span class="rule-chip">Stop Loss: ${r.maxLosses}L</span>`);
-      if (r.targetWinsEnabled) chips.push(`<span class="rule-chip">Win Goal: ${r.targetWins}W</span>`);
-      if (r.maxDailyLossEnabled) chips.push(`<span class="rule-chip">Max Loss: ${fmtMoney(r.maxDailyLoss)}</span>`);
-      if (r.dailyProfitTargetEnabled) chips.push(`<span class="rule-chip">Profit Target: ${fmtMoney(r.dailyProfitTarget)}</span>`);
-      if (r.maxStakeEnabled) chips.push(`<span class="rule-chip">Max Stake: ${fmtMoney(r.maxStake)}</span>`);
-      if (r.strictBlock) chips.push('<span class="rule-chip active-chip">Strict Lock ON</span>');
-      row.innerHTML = chips.join('');
+
+      if (r.customRulesList.length > 0) {
+        writtenBanner.innerHTML = '<div class="custom-rules-banner-title">My Trading Rules</div>' +
+          r.customRulesList.map((rule, idx) =>
+            `<div class="custom-rule-line"><span class="custom-rule-num">${idx + 1}.</span><span>${escapeHtml(rule)}</span></div>`
+          ).join('');
+        writtenBanner.classList.remove('hidden');
+      } else {
+        writtenBanner.innerHTML = '';
+        writtenBanner.classList.add('hidden');
+      }
     }
 
     function render() {
@@ -2288,6 +2701,36 @@
       document.getElementById('customRulesFields').classList.toggle('hidden', modalRuleMode === 'manual');
     }
 
+    function renderWrittenRulesModalList() {
+      const box = document.getElementById('writtenRulesList');
+      if (modalWrittenRules.length === 0) {
+        box.innerHTML = '<div style="font-size:11px;color:var(--muted);padding:2px 0;">No custom written rules yet — type above &amp; tap + Add.</div>';
+        return;
+      }
+      box.innerHTML = modalWrittenRules.map((txt, idx) => `
+        <div class="typed-rule-item">
+          <span>${idx + 1}. ${escapeHtml(txt)}</span>
+          <button type="button" class="del-btn" data-remove-rule="${idx}" title="Remove rule" aria-label="Remove rule">×</button>
+        </div>
+      `).join('');
+      box.querySelectorAll('[data-remove-rule]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = parseInt(btn.dataset.removeRule, 10);
+          modalWrittenRules.splice(idx, 1);
+          renderWrittenRulesModalList();
+        });
+      });
+    }
+
+    function addWrittenRuleFromInput() {
+      const inp = document.getElementById('newCustomRuleInput');
+      const val = inp.value.trim();
+      if (!val) return;
+      modalWrittenRules.push(val);
+      inp.value = '';
+      renderWrittenRulesModalList();
+    }
+
     function populateRulesModal(r) {
       setModalRuleMode(r.mode);
       document.getElementById('ruleMaxTradesOn').checked = r.maxTradesEnabled;
@@ -2303,14 +2746,23 @@
       document.getElementById('ruleMaxStakeOn').checked = r.maxStakeEnabled;
       document.getElementById('ruleMaxStakeVal').value = r.maxStake;
       document.getElementById('ruleStrictBlock').checked = r.strictBlock;
-      document.getElementById('ruleCustomNote').value = r.customNote || '';
+      modalWrittenRules = Array.isArray(r.customRulesList) ? [...r.customRulesList] : [];
+      document.getElementById('newCustomRuleInput').value = '';
+      renderWrittenRulesModalList();
+      document.getElementById('warnLossTitle').value = r.warnLossTitle;
+      document.getElementById('warnLossMsg').value = r.warnLossMsg;
+      document.getElementById('warnOvertradeTitle').value = r.warnOvertradeTitle;
+      document.getElementById('warnOvertradeMsg').value = r.warnOvertradeMsg;
+      document.getElementById('warnBreachTitle').value = r.warnBreachTitle;
+      document.getElementById('warnBreachMsg').value = r.warnBreachMsg;
     }
 
     window.closeOpenModal = function () {
-      for (const id of ['settingsModal', 'rulesModal', 'clearModal']) {
+      for (const id of ['ruleAlertModal', 'settingsModal', 'rulesModal', 'clearModal']) {
         const el = document.getElementById(id);
         if (el.classList.contains('open')) {
           el.classList.remove('open');
+          if (id === 'ruleAlertModal') pendingBreachResult = null;
           return true;
         }
       }
@@ -2423,6 +2875,13 @@
     });
     document.getElementById('ruleModeCustomBtn').addEventListener('click', () => setModalRuleMode('custom'));
     document.getElementById('ruleModeManualBtn').addEventListener('click', () => setModalRuleMode('manual'));
+    document.getElementById('addCustomRuleBtn').addEventListener('click', addWrittenRuleFromInput);
+    document.getElementById('newCustomRuleInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        addWrittenRuleFromInput();
+      }
+    });
     document.getElementById('resetRulesBtn').addEventListener('click', () => {
       populateRulesModal(defaultRules());
       showToast('Default rules loaded (tap Save Rules)');
@@ -2431,6 +2890,7 @@
       document.getElementById('rulesModal').classList.remove('open');
     });
     document.getElementById('saveRulesBtn').addEventListener('click', () => {
+      addWrittenRuleFromInput();
       state.rules = mergeRules({
         mode: modalRuleMode,
         maxTradesEnabled: document.getElementById('ruleMaxTradesOn').checked,
@@ -2446,12 +2906,36 @@
         maxStakeEnabled: document.getElementById('ruleMaxStakeOn').checked,
         maxStake: document.getElementById('ruleMaxStakeVal').value,
         strictBlock: document.getElementById('ruleStrictBlock').checked,
-        customNote: document.getElementById('ruleCustomNote').value
+        customRulesList: modalWrittenRules,
+        warnLossTitle: document.getElementById('warnLossTitle').value,
+        warnLossMsg: document.getElementById('warnLossMsg').value,
+        warnOvertradeTitle: document.getElementById('warnOvertradeTitle').value,
+        warnOvertradeMsg: document.getElementById('warnOvertradeMsg').value,
+        warnBreachTitle: document.getElementById('warnBreachTitle').value,
+        warnBreachMsg: document.getElementById('warnBreachMsg').value
       });
       saveState();
       render();
       document.getElementById('rulesModal').classList.remove('open');
       showToast(state.rules.mode === 'manual' ? 'Switched to Manual Mode' : 'Custom rules saved');
+    });
+
+    // Rule Alert Overlay Actions
+    document.getElementById('ruleAlertStopBtn').addEventListener('click', () => {
+      pendingBreachResult = null;
+      document.getElementById('ruleAlertModal').classList.remove('open');
+    });
+    document.getElementById('ruleAlertEditBtn').addEventListener('click', () => {
+      pendingBreachResult = null;
+      document.getElementById('ruleAlertModal').classList.remove('open');
+      populateRulesModal(state.rules);
+      document.getElementById('rulesModal').classList.add('open');
+    });
+    document.getElementById('ruleAlertOverrideBtn').addEventListener('click', () => {
+      const res = pendingBreachResult;
+      pendingBreachResult = null;
+      document.getElementById('ruleAlertModal').classList.remove('open');
+      if (res) logTrade(res, true);
     });
 
     // Clear Modal
@@ -2473,9 +2957,12 @@
       showToast('All trades cleared');
     });
 
-    for (const id of ['settingsModal', 'rulesModal', 'clearModal']) {
+    for (const id of ['settingsModal', 'rulesModal', 'clearModal', 'ruleAlertModal']) {
       document.getElementById(id).addEventListener('click', e => {
-        if (e.target === e.currentTarget) e.currentTarget.classList.remove('open');
+        if (e.target === e.currentTarget) {
+          e.currentTarget.classList.remove('open');
+          if (id === 'ruleAlertModal') pendingBreachResult = null;
+        }
       });
     }
 
