@@ -120,7 +120,7 @@ Requirements: Go 1.24+.
 
 ## Author & Official Links
 
-- **Developer / Author:** **Aryan Craft** (`@iaryansingh9`)
+- **Developer / Author:** **AryanCraft** (`@iaryansingh9`)
 - **Author GitHub Profile:** https://github.com/iaryansingh9
 - **Official Website:** https://iaryansingh9.github.io/TradeCraftTracker/
 - **GitHub Repository:** https://github.com/iaryansingh9/TradeCraftTracker

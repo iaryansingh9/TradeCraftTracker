@@ -75,7 +75,7 @@ func TestAboutMetadata(t *testing.T) {
 	for _, want := range []string{
 		"Trade Craft Tracker",
 		AppVersion,
-		"Aryan Craft",
+		"AryanCraft",
 		"@iaryansingh9",
 		"https://github.com/iaryansingh9",
 		"https://iaryansingh9.github.io/TradeCraftTracker/",

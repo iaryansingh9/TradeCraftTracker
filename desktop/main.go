@@ -24,7 +24,7 @@ import (
 const (
 	AppName      = "Trade Craft Tracker"
 	AppVersion   = "2.0.0"
-	AuthorName   = "Aryan Craft"
+	AuthorName   = "AryanCraft"
 	AuthorHandle = "@iaryansingh9"
 	AuthorGitHub = "https://github.com/iaryansingh9"
 	WebsiteURL   = "https://iaryansingh9.github.io/TradeCraftTracker/"
