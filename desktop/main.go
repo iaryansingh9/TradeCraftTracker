@@ -21,6 +21,24 @@ import (
 	"time"
 )
 
+const (
+	AppName      = "Trade Craft Tracker"
+	AppVersion   = "2.0.0"
+	AuthorName   = "Aryan Craft"
+	AuthorHandle = "@iaryansingh9"
+	AuthorGitHub = "https://github.com/iaryansingh9"
+	WebsiteURL   = "https://iaryansingh9.github.io/TradeCraftTracker/"
+	RepoURL      = "https://github.com/iaryansingh9/TradeCraftTracker"
+	ReleasesURL  = "https://github.com/iaryansingh9/TradeCraftTracker/releases"
+)
+
+func formatAboutText() string {
+	return fmt.Sprintf(
+		"%s v%s (100%% Offline • MIT License)\nDeveloper / Author: %s (%s)\nGitHub Profile: %s\nOfficial Website: %s\nGitHub Repository: %s\nLatest Releases: %s\n",
+		AppName, AppVersion, AuthorName, AuthorHandle, AuthorGitHub, WebsiteURL, RepoURL, ReleasesURL,
+	)
+}
+
 //go:embed web/index.html
 var embeddedAssets embed.FS
 
@@ -199,7 +217,13 @@ func launchDesktopWindow(url, profileDir string) (*exec.Cmd, bool) {
 func main() {
 	portFlag := flag.Int("port", 0, "Fixed loopback port (default: random available port)")
 	noOpen := flag.Bool("no-open", false, "Do not automatically open browser/app window")
+	showVersion := flag.Bool("version", false, "Print version, author, and official links")
 	flag.Parse()
+
+	if *showVersion {
+		fmt.Print(formatAboutText())
+		return
+	}
 
 	indexHTML, err := embeddedAssets.ReadFile("web/index.html")
 	if err != nil {
@@ -220,7 +244,8 @@ func main() {
 		os.Exit(1)
 	}
 	appURL := "http://" + ln.Addr().String() + "/"
-	fmt.Printf("Trade Craft Tracker (100%% Offline) running at %s\n", appURL)
+	fmt.Printf("%s v%s (100%% Offline) running at %s\n", AppName, AppVersion, appURL)
+	fmt.Printf("Author: %s (%s) • Website: %s • GitHub: %s\n", AuthorName, AuthorHandle, WebsiteURL, RepoURL)
 	fmt.Printf("Data directory: %s\n", cfgDir)
 
 	srv := &http.Server{

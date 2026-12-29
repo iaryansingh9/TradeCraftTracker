@@ -273,7 +273,11 @@ class MainActivity : AppCompatActivity() {
                 request: WebResourceRequest?
             ): Boolean {
                 val url = request?.url ?: return true
-                return url.host != ASSET_HOST
+                if (url.host == ASSET_HOST) return false
+                if (url.scheme == "https") {
+                    openUrlInExternalBrowser(url.toString())
+                }
+                return true
             }
 
             private fun emptyResponse(): WebResourceResponse =
@@ -616,6 +620,26 @@ class MainActivity : AppCompatActivity() {
                     put("ok", false)
                     put("error", e.localizedMessage ?: "Failed to save file")
                 }.toString()
+            }
+        }
+
+        @JavascriptInterface
+        fun openExternalUrl(url: String): Boolean {
+            if (!url.startsWith("https://")) return false
+            openUrlInExternalBrowser(url)
+            return true
+        }
+    }
+
+    private fun openUrlInExternalBrowser(url: String) {
+        runOnUiThread {
+            try {
+                val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url)).apply {
+                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                }
+                startActivity(intent)
+            } catch (_: Exception) {
+                showWebToast("No browser app found to open link")
             }
         }
     }

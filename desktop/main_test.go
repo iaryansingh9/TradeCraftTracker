@@ -69,3 +69,21 @@ func TestStateStoreAndHandler(t *testing.T) {
 		t.Fatalf("expected 400 on invalid JSON, got %d", badRec.Code)
 	}
 }
+
+func TestAboutMetadata(t *testing.T) {
+	about := formatAboutText()
+	for _, want := range []string{
+		"Trade Craft Tracker",
+		AppVersion,
+		"Aryan Craft",
+		"@iaryansingh9",
+		"https://github.com/iaryansingh9",
+		"https://iaryansingh9.github.io/TradeCraftTracker/",
+		"https://github.com/iaryansingh9/TradeCraftTracker",
+		"https://github.com/iaryansingh9/TradeCraftTracker/releases",
+	} {
+		if !strings.Contains(about, want) {
+			t.Fatalf("formatAboutText() missing %q\nOutput:\n%s", want, about)
+		}
+	}
+}

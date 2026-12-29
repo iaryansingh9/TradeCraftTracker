@@ -1016,7 +1016,127 @@
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
     }
     .toast.show { display: block; }
-    .footer-note { text-align: center; font-size: 11px; color: var(--dim); line-height: 1.5; }
+    .footer-note {
+      text-align: center;
+      font-size: 11px;
+      color: var(--dim);
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .footer-about-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .footer-about-btn:hover { border-color: var(--sky-light); }
+
+    /* About Modal */
+    .about-hero {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--input);
+      border: 1px solid var(--border);
+    }
+    .about-hero svg {
+      width: 52px;
+      height: 52px;
+      flex-shrink: 0;
+      border-radius: 13px;
+    }
+    .about-ver-pill {
+      display: inline-block;
+      margin-top: 3px;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      color: var(--emerald-text);
+      border: 1px solid var(--emerald-border);
+    }
+    .about-kv-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .about-kv {
+      padding: 9px 10px;
+      border-radius: 11px;
+      background: var(--input);
+      border: 1px solid var(--border);
+    }
+    .about-k {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .about-v {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-strong);
+      margin-top: 2px;
+    }
+    .about-links-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .about-link-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 10px;
+      border-radius: 11px;
+      background: var(--input);
+      border: 1px solid var(--border-strong);
+    }
+    .about-link-main {
+      flex: 1;
+      min-width: 0;
+      text-align: left;
+      background: transparent;
+      padding: 0;
+      color: inherit;
+    }
+    .about-link-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--sky-text);
+    }
+    .about-link-url {
+      font-size: 11px;
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      margin-top: 1px;
+    }
+    .copy-link-btn {
+      padding: 5px 9px;
+      border-radius: 8px;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
     .hidden { display: none !important; }
   </style>
 </head>
@@ -1070,6 +1190,11 @@
         <button id="themeToggleBtn" type="button" class="btn-theme" aria-label="Toggle Dark or Light Mode">
           <span id="themeIcon">☀️</span>
           <span id="themeLabel">Light</span>
+        </button>
+
+        <button id="openAboutBtn" type="button" class="btn-theme" aria-label="About App and Developer">
+          <span>ⓘ</span>
+          <span>About</span>
         </button>
       </div>
     </header>
@@ -1288,8 +1413,11 @@
     </div>
 
     <div class="footer-note">
-      <strong>Trade Craft Tracker</strong> • 100% offline, zero ads, zero tracking — works on Android, Windows &amp; Linux.<br />
-      Data auto-saves locally on your device. Export <strong>.xlsx</strong> for Excel / Google Sheets or <strong>Save Backup (.json)</strong> anytime.
+      <div>
+        <strong>Trade Craft Tracker v2.0.0</strong> • Developed by <strong>Aryan Craft</strong> (<code>@iaryansingh9</code>)<br />
+        100% offline on Android, Windows, Linux &amp; Web • Export <strong>.xlsx</strong>, CSV &amp; JSON backups anytime.
+      </div>
+      <button id="footerAboutBtn" type="button" class="footer-about-btn">ⓘ About App, Author &amp; Official Links</button>
     </div>
   </div>
 
@@ -1423,6 +1551,100 @@
           <button id="ruleAlertEditBtn" type="button" class="btn-ghost">Edit Rules</button>
           <button id="ruleAlertOverrideBtn" type="button" class="btn-danger-soft hidden">Ignore &amp; Log Anyway</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- About App & Developer Modal -->
+  <div id="aboutModal" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="aboutAppTitle">
+    <div class="modal">
+      <div class="about-hero">
+        <svg viewBox="0 0 512 512" aria-hidden="true">
+          <defs>
+            <linearGradient id="abtBg4" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#0d172f"/>
+              <stop offset="100%" stop-color="#020617"/>
+            </linearGradient>
+            <linearGradient id="abtHex4" x1="96" y1="416" x2="416" y2="96" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#0ea5e9"/>
+              <stop offset="100%" stop-color="#34d399"/>
+            </linearGradient>
+          </defs>
+          <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#abtBg4)" stroke="#1e293b" stroke-width="10"/>
+          <polygon points="256,72 412,162 412,350 256,440 100,350 100,162" fill="#091224" stroke="url(#abtHex4)" stroke-width="14" stroke-linejoin="round"/>
+          <line x1="188" y1="212" x2="188" y2="328" stroke="#38bdf8" stroke-width="10" stroke-linecap="round"/>
+          <rect x="170" y="240" width="36" height="60" rx="10" fill="#0284c7"/>
+          <line x1="256" y1="176" x2="256" y2="308" stroke="#34d399" stroke-width="10" stroke-linecap="round"/>
+          <rect x="238" y="204" width="36" height="72" rx="10" fill="#10b981"/>
+          <line x1="324" y1="144" x2="324" y2="280" stroke="#34d399" stroke-width="10" stroke-linecap="round"/>
+          <rect x="306" y="164" width="36" height="80" rx="10" fill="#34d399"/>
+          <path d="M136 340 L216 276 L272 300 L372 168" fill="none" stroke="#f8fafc" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="372" cy="168" r="26" fill="#34d399" fill-opacity="0.24"/>
+          <circle cx="372" cy="168" r="19" fill="#34d399" stroke="#f8fafc" stroke-width="6"/>
+        </svg>
+        <div>
+          <h3 id="aboutAppTitle" style="margin:0;">Trade Craft Tracker</h3>
+          <span class="about-ver-pill">Version 2.0.0 • MIT Open Source</span>
+        </div>
+      </div>
+
+      <p>100% offline trading discipline &amp; performance journal with customizable rules, full-screen breach warnings, live clock sessions, and Excel (.xlsx) exports.</p>
+
+      <div class="about-kv-grid">
+        <div class="about-kv">
+          <div class="about-k">Developer / Author</div>
+          <div class="about-v">Aryan Craft</div>
+        </div>
+        <div class="about-kv">
+          <div class="about-k">GitHub Handle</div>
+          <div class="about-v">@iaryansingh9</div>
+        </div>
+        <div class="about-kv">
+          <div class="about-k">Platforms</div>
+          <div class="about-v">Android, Windows, Linux &amp; Web</div>
+        </div>
+        <div class="about-kv">
+          <div class="about-k">Network Mode</div>
+          <div class="about-v">100% Offline (No Ads)</div>
+        </div>
+      </div>
+
+      <div>
+        <span class="field-label">Official Links</span>
+        <div class="about-links-list">
+          <div class="about-link-row">
+            <button type="button" class="about-link-main" data-ext-url="https://github.com/iaryansingh9">
+              <div class="about-link-title">Author GitHub Profile (Aryan Craft)</div>
+              <div class="about-link-url">https://github.com/iaryansingh9</div>
+            </button>
+            <button type="button" class="copy-link-btn" data-copy-url="https://github.com/iaryansingh9">Copy</button>
+          </div>
+          <div class="about-link-row">
+            <button type="button" class="about-link-main" data-ext-url="https://iaryansingh9.github.io/TradeCraftTracker/">
+              <div class="about-link-title">Official Website &amp; Downloads</div>
+              <div class="about-link-url">https://iaryansingh9.github.io/TradeCraftTracker/</div>
+            </button>
+            <button type="button" class="copy-link-btn" data-copy-url="https://iaryansingh9.github.io/TradeCraftTracker/">Copy</button>
+          </div>
+          <div class="about-link-row">
+            <button type="button" class="about-link-main" data-ext-url="https://github.com/iaryansingh9/TradeCraftTracker">
+              <div class="about-link-title">Official GitHub Repository</div>
+              <div class="about-link-url">https://github.com/iaryansingh9/TradeCraftTracker</div>
+            </button>
+            <button type="button" class="copy-link-btn" data-copy-url="https://github.com/iaryansingh9/TradeCraftTracker">Copy</button>
+          </div>
+          <div class="about-link-row">
+            <button type="button" class="about-link-main" data-ext-url="https://github.com/iaryansingh9/TradeCraftTracker/releases">
+              <div class="about-link-title">Latest Releases (APK / EXE / Linux)</div>
+              <div class="about-link-url">https://github.com/iaryansingh9/TradeCraftTracker/releases</div>
+            </button>
+            <button type="button" class="copy-link-btn" data-copy-url="https://github.com/iaryansingh9/TradeCraftTracker/releases">Copy</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button id="closeAboutBtn" type="button" class="btn-primary">Close</button>
       </div>
     </div>
   </div>
@@ -2758,7 +2980,7 @@
     }
 
     window.closeOpenModal = function () {
-      for (const id of ['ruleAlertModal', 'settingsModal', 'rulesModal', 'clearModal']) {
+      for (const id of ['ruleAlertModal', 'aboutModal', 'settingsModal', 'rulesModal', 'clearModal']) {
         const el = document.getElementById(id);
         if (el.classList.contains('open')) {
           el.classList.remove('open');
@@ -2957,7 +3179,62 @@
       showToast('All trades cleared');
     });
 
-    for (const id of ['settingsModal', 'rulesModal', 'clearModal', 'ruleAlertModal']) {
+    // About Modal & External Links
+    function openExternalLink(url) {
+      if (window.AndroidBridge && typeof window.AndroidBridge.openExternalUrl === 'function') {
+        try {
+          if (window.AndroidBridge.openExternalUrl(url)) return;
+        } catch (e) {}
+      }
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function copyTextToClipboard(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast('Link copied!'))
+          .catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('Link copied!');
+      } catch (e) {
+        showToast('Copy failed');
+      }
+    }
+
+    document.getElementById('openAboutBtn').addEventListener('click', () => {
+      document.getElementById('aboutModal').classList.add('open');
+    });
+    document.getElementById('footerAboutBtn').addEventListener('click', () => {
+      document.getElementById('aboutModal').classList.add('open');
+    });
+    document.getElementById('closeAboutBtn').addEventListener('click', () => {
+      document.getElementById('aboutModal').classList.remove('open');
+    });
+    document.querySelectorAll('[data-ext-url]').forEach(btn => {
+      btn.addEventListener('click', () => openExternalLink(btn.dataset.extUrl));
+    });
+    document.querySelectorAll('[data-copy-url]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        copyTextToClipboard(btn.dataset.copyUrl);
+      });
+    });
+
+    for (const id of ['settingsModal', 'rulesModal', 'clearModal', 'ruleAlertModal', 'aboutModal']) {
       document.getElementById(id).addEventListener('click', e => {
         if (e.target === e.currentTarget) {
           e.currentTarget.classList.remove('open');
