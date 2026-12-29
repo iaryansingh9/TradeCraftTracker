@@ -2,6 +2,11 @@
   <img src="assets/logo.png" alt="Trade Craft Tracker Logo" width="120" height="120" />
   <h1>Trade Craft Tracker</h1>
   <p><strong>100% Offline Trading Discipline &amp; Performance Journal for Android, Windows &amp; Linux</strong></p>
+  <p>
+    <a href="https://iaryansingh9.github.io/TradeCraftTracker/"><strong>🌐 Live Website &amp; Download Page</strong></a> •
+    <a href="https://iaryansingh9.github.io/TradeCraftTracker/app.html"><strong>🚀 Launch Browser App</strong></a> •
+    <a href="https://github.com/iaryansingh9/TradeCraftTracker/releases"><strong>📦 GitHub Releases</strong></a>
+  </p>
   <p>No internet required • No accounts or login • No ads • No subscriptions • Native Excel (.xlsx) &amp; JSON backups</p>
 </div>
 

@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trade Craft Tracker — Offline Trading Journal for Android, Windows &amp; Linux</title>
+  <meta name="description" content="Download Trade Craft Tracker v2.0.0: 100% offline trading discipline & performance journal for Android, Windows, and Linux with custom rules, full-screen breach alerts, live clock sessions, and Excel (.xlsx) export." />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <style>
+    :root, [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #050a16;
+      --surface: #0b1324;
+      --surface-elevated: #111c33;
+      --surface-muted: #080f1d;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --text: #e2e8f0;
+      --text-strong: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --accent-soft: rgba(16, 185, 129, 0.12);
+      --sky: #0ea5e9;
+      --sky-soft: rgba(14, 165, 233, 0.12);
+      --sky-text: #38bdf8;
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.12);
+      --shadow: 0 18px 42px rgba(2, 6, 23, 0.45);
+      --nav-bg: rgba(5, 10, 22, 0.84);
+    }
+
+    [data-theme="light"] {
+      color-scheme: light;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-elevated: #f1f5f9;
+      --surface-muted: #f1f5f9;
+      --border: rgba(15, 23, 42, 0.11);
+      --border-strong: rgba(15, 23, 42, 0.2);
+      --text: #1e293b;
+      --text-strong: #020617;
+      --muted: #475569;
+      --accent: #059669;
+      --accent-hover: #047857;
+      --accent-soft: rgba(5, 150, 105, 0.1);
+      --sky: #0284c7;
+      --sky-soft: rgba(2, 132, 199, 0.1);
+      --sky-text: #0369a1;
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.1);
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --nav-bg: rgba(248, 250, 252, 0.88);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .wrap {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 66px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+      color: var(--text-strong);
+    }
+    .brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: block;
+    }
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 22px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .nav-links a:hover {
+      color: var(--text-strong);
+    }
+    @media (min-width: 780px) {
+      .nav-links { display: flex; }
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    @media (max-width: 440px) {
+      .brand { font-size: 15px; gap: 8px; }
+      .brand img { width: 32px; height: 32px; }
+      .nav-actions .btn { padding: 8px 10px; font-size: 12px; }
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text-strong);
+      border-color: var(--border-strong);
+    }
+    .btn-secondary:hover { background: var(--surface-elevated); }
+    .btn-sky {
+      background: var(--sky);
+      color: #ffffff;
+    }
+    .btn-sky:hover { opacity: 0.92; }
+
+    /* Hero */
+    .hero {
+      padding: 46px 0 42px;
+      border-bottom: 1px solid var(--border);
+    }
+    @media (min-width: 920px) {
+      .hero { padding: 64px 0 58px; }
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 36px;
+      align-items: center;
+    }
+    .hero-grid > *,
+    .dl-grid > *,
+    .feat-grid > *,
+    .gallery-grid > * {
+      min-width: 0;
+    }
+    @media (min-width: 920px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        gap: 44px;
+      }
+    }
+    .release-meta {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: 36px;
+      line-height: 1.12;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: var(--text-strong);
+    }
+    @media (min-width: 680px) {
+      h1 { font-size: 46px; }
+    }
+    .hero-lead {
+      margin-top: 16px;
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 560px;
+    }
+    .hero-cta-row {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .hero-cta-row .btn {
+      padding: 13px 20px;
+      font-size: 14px;
+      border-radius: 13px;
+    }
+    .hero-specs {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .hero-specs span strong {
+      color: var(--text-strong);
+    }
+
+    /* Interactive Preview Showcase */
+    .showcase-frame {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+    .showcase-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .tab-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--surface-muted);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+    .tab-btn.active {
+      background: var(--sky-soft);
+      color: var(--sky-text);
+      border-color: var(--sky);
+    }
+    .showcase-stage {
+      background: var(--surface-muted);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 180px;
+      max-height: 410px;
+      overflow: hidden;
+      padding: 8px;
+    }
+    @media (min-width: 920px) {
+      .showcase-stage { min-height: 300px; }
+    }
+    .showcase-stage img {
+      max-width: 100%;
+      max-height: 390px;
+      width: auto;
+      height: auto;
+      border-radius: 10px;
+      display: block;
+    }
+
+    /* Sections */
+    .section {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .section:last-of-type {
+      border-bottom: none;
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .section-head h2 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text-strong);
+    }
+    .section-head p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Download Cards */
+    .dl-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 640px) {
+      .dl-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 1020px) {
+      .dl-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .dl-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .dl-platform {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--sky-text);
+    }
+    .dl-card h3 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-strong);
+      margin-top: 4px;
+    }
+    .dl-size {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .dl-note {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 10px;
+      line-height: 1.45;
+    }
+    .dl-note code {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 11px;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      color: var(--text);
+      word-break: break-all;
+    }
+    .dl-card .btn {
+      width: 100%;
+    }
+
+    /* Feature Columns */
+    .feat-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 760px) {
+      .feat-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .feat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .feat-tag {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .feat-card h3 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-strong);
+      margin-bottom: 8px;
+    }
+    .feat-card p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* Mobile Gallery Strip */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    @media (min-width: 680px) {
+      .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .shot-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+    }
+    .shot-card img {
+      width: 100%;
+      max-width: 260px;
+      height: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin: 0 auto 10px;
+      display: block;
+    }
+    .shot-caption {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-strong);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 36px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-weight: 600;
+    }
+    .footer-links a:hover { color: var(--text-strong); }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="wrap nav-inner">
+      <a href="#top" class="brand">
+        <img src="assets/logo.png" alt="Trade Craft Tracker Logo" />
+        <span>Trade Craft Tracker</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#downloads">Downloads</a>
+        <a href="#features">Features</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="https://github.com/iaryansingh9/TradeCraftTracker" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="themeBtn" type="button" class="btn btn-secondary" aria-label="Toggle theme">☀️ Light</button>
+        <a href="app.html" class="btn btn-primary">Open Web App</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="release-meta" id="releaseMeta">Release v2.0.0 • Open Source (MIT)</div>
+          <h1>Trade Craft Tracker</h1>
+          <p class="hero-lead">
+            A 100% offline trading discipline and performance journal built for Android, Windows, and Linux. Configure your own trading rules, receive full-screen breach and overtrading warnings, track exact live-clock sessions, and export native Excel (.xlsx) reports.
+          </p>
+
+          <div class="hero-cta-row">
+            <a id="heroApkBtn" href="https://github.com/iaryansingh9/TradeCraftTracker/releases/download/v2.0.0/TradeCraftTracker-android-debug.apk" class="btn btn-primary">Download Android APK</a>
+            <a id="heroExeBtn" href="https://github.com/iaryansingh9/TradeCraftTracker/releases/download/v2.0.0/TradeCraftTracker-windows-amd64.exe" class="btn btn-sky">Download Windows (.exe)</a>
+            <a href="app.html" class="btn btn-secondary">Launch Browser App</a>
+          </div>
+
+          <div class="hero-specs">
+            <span><strong>Zero Internet</strong> (No tracking or ads)</span>
+            <span><strong>Custom Rules</strong> + Written Checklist</span>
+            <span><strong>Excel (.xlsx)</strong> &amp; JSON Backup</span>
+          </div>
+        </div>
+
+        <div class="showcase-frame">
+          <div class="showcase-tabs" role="tablist" aria-label="App Preview Views">
+            <button type="button" class="tab-btn active" data-img="screenshots/desktop-dark.png" data-alt="Desktop Dark Mode">Desktop Dark</button>
+            <button type="button" class="tab-btn" data-img="screenshots/desktop-light.png" data-alt="Desktop Light Mode">Desktop Light</button>
+            <button type="button" class="tab-btn" data-img="screenshots/rules-modal.png" data-alt="Customize Trading Rules">Custom Rules</button>
+            <button type="button" class="tab-btn" data-img="screenshots/breach-alert.png" data-alt="Full-Screen Breach Alert">Breach Warning</button>
+          </div>
+          <div class="showcase-stage">
+            <img id="showcaseImg" src="screenshots/desktop-dark.png" alt="Desktop Dark Mode" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Downloads Matrix -->
+    <section id="downloads" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Download Release <span id="dlVersionLabel">v2.0.0</span></h2>
+            <p>Pre-built standalone binaries hosted directly on GitHub Releases — install and run completely offline.</p>
+          </div>
+          <a id="allReleasesLink" href="https://github.com/iaryansingh9/TradeCraftTracker/releases/tag/v2.0.0" target="_blank" rel="noopener" class="btn btn-secondary">View Release Notes on GitHub</a>
+        </div>
+
+        <div class="dl-grid">
+          <article class="dl-card">
+            <div>
+              <div class="dl-platform">Android 7.0+</div>
+              <h3>Android APK</h3>
+              <div class="dl-size" id="sizeApk">3.47 MB • Zero INTERNET permission</div>
+              <p class="dl-note">Copy to your phone, open in Files, and tap Install. Saves Excel, CSV, and JSON backups straight to Downloads.</p>
+            </div>
+            <a id="dlApkLink" href="https://github.com/iaryansingh9/TradeCraftTracker/releases/download/v2.0.0/TradeCraftTracker-android-debug.apk" class="btn btn-primary">Download .apk</a>
+          </article>
+
+          <article class="dl-card">
+            <div>
+              <div class="dl-platform">Windows 10 / 11 (64-bit)</div>
+              <h3>Windows App</h3>
+              <div class="dl-size" id="sizeExe">6.00 MB • Standalone .exe</div>
+              <p class="dl-note">Double-click to open a dedicated desktop window. Persists your journal safely in AppData automatically.</p>
+            </div>
+            <a id="dlExeLink" href="https://github.com/iaryansingh9/TradeCraftTracker/releases/download/v2.0.0/TradeCraftTracker-windows-amd64.exe" class="btn btn-sky">Download .exe</a>
+          </article>
+
+          <article class="dl-card">
+            <div>
+              <div class="dl-platform">Linux (x86_64)</div>
+              <h3>Linux Executable</h3>
+              <div class="dl-size" id="sizeLinux">5.85 MB • Static binary</div>
+              <p class="dl-note">Run directly from terminal:<br /><code>chmod +x TradeCraftTracker-linux-amd64 &amp;&amp; ./TradeCraftTracker-linux-amd64</code></p>
+            </div>
+            <a id="dlLinuxLink" href="https://github.com/iaryansingh9/TradeCraftTracker/releases/download/v2.0.0/TradeCraftTracker-linux-amd64" class="btn btn-secondary">Download Linux</a>
+          </article>
+
+          <article class="dl-card">
+            <div>
+              <div class="dl-platform">macOS / Any Browser</div>
+              <h3>Single-File HTML</h3>
+              <div class="dl-size" id="sizeHtml">116 KB • Portable offline file</div>
+              <p class="dl-note">Download the self-contained HTML file to keep on a USB drive, or launch the web app directly right now.</p>
+            </div>
+            <a id="dlHtmlLink" href="https://github.com/iaryansingh9/TradeCraftTracker/releases/download/v2.0.0/TradeCraftTracker.html" class="btn btn-secondary">Download .html</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Features -->
+    <section id="features" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Built for Trading Discipline</h2>
+            <p>Every rule, timestamp, and export works natively on your device with zero subscriptions.</p>
+          </div>
+        </div>
+
+        <div class="feat-grid">
+          <div class="feat-card">
+            <div class="feat-tag">Rule Guard Engine</div>
+            <h3>Custom Limits &amp; Full-Screen Breach Alerts</h3>
+            <p>Configure daily max trades, loss stop-count, win goal, max daily loss ($), profit target ($), and max stake per trade. Add multiple typed checklist rules and customize full-screen Hinglish/English warnings when limits are hit or breached.</p>
+          </div>
+
+          <div class="feat-card">
+            <div class="feat-tag">Time &amp; Analytics</div>
+            <h3>Live Clock Sessions &amp; 4-Decimal Precision</h3>
+            <p>Sync trade timestamps automatically to your live device clock or switch to manual time. Trades auto-tag as Morning, Afternoon, Evening, or Night alongside OTC vs Real breakdowns, break-even win rate, and an SVG balance curve.</p>
+          </div>
+
+          <div class="feat-card">
+            <div class="feat-tag">Portable Data</div>
+            <h3>Direct Excel (.xlsx), CSV &amp; JSON Backups</h3>
+            <p>Export genuine multi-sheet OpenXML (.xlsx) workbooks with styled headers and summary KPIs for Microsoft Excel and Google Sheets, plus CSV logs and portable JSON backups compatible across Android, Windows, and Linux.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mobile Screenshots -->
+    <section id="screenshots" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Mobile Experience</h2>
+            <p>Thumb-friendly dark and light modes tuned for Android smartphones.</p>
+          </div>
+        </div>
+
+        <div class="gallery-grid">
+          <div class="shot-card">
+            <img src="screenshots/mobile-dark.png" alt="Android Dark Mode Home" />
+            <div class="shot-caption">Dark Mode • Rules &amp; 1-Tap Logger</div>
+          </div>
+          <div class="shot-card">
+            <img src="screenshots/mobile-dark-analytics.png" alt="Android Balance Curve and History" />
+            <div class="shot-caption">Balance Curve, Markets &amp; History</div>
+          </div>
+          <div class="shot-card">
+            <img src="screenshots/mobile-light.png" alt="Android Light Mode Home" />
+            <div class="shot-caption">Light Mode • High Contrast UI</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div><strong>Trade Craft Tracker</strong> • Created by <a href="https://github.com/iaryansingh9" target="_blank" rel="noopener">Aryan Singh</a> • MIT License</div>
+      <div class="footer-links">
+        <a href="https://github.com/iaryansingh9/TradeCraftTracker" target="_blank" rel="noopener">Source Code</a>
+        <a href="https://github.com/iaryansingh9/TradeCraftTracker/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="app.html">Web App</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const themeBtn = document.getElementById('themeBtn');
+    function applyTheme(t) {
+      const mode = t === 'light' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', mode);
+      themeBtn.textContent = mode === 'dark' ? '☀️ Light' : '🌙 Dark';
+      try { localStorage.setItem('tradecraft_site_theme', mode); } catch (e) {}
+    }
+
+    themeBtn.addEventListener('click', () => {
+      const cur = document.documentElement.getAttribute('data-theme');
+      applyTheme(cur === 'dark' ? 'light' : 'dark');
+    });
+
+    try {
+      const saved = localStorage.getItem('tradecraft_site_theme');
+      if (saved === 'light' || saved === 'dark') applyTheme(saved);
+    } catch (e) {}
+
+    // Interactive preview tabs
+    const showcaseImg = document.getElementById('showcaseImg');
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        showcaseImg.src = btn.dataset.img;
+        showcaseImg.alt = btn.dataset.alt;
+      });
+    });
+
+    // Optional live GitHub Releases metadata refresh (gracefully ignores offline/rate limits)
+    fetch('https://api.github.com/repos/iaryansingh9/TradeCraftTracker/releases/latest')
+      .then(r => r.ok ? r.json() : null)
+      .then(rel => {
+        if (!rel || !rel.tag_name) return;
+        document.getElementById('dlVersionLabel').textContent = rel.tag_name;
+        document.getElementById('releaseMeta').textContent = `Release ${rel.tag_name} • Open Source (MIT)`;
+        if (rel.html_url) document.getElementById('allReleasesLink').href = rel.html_url;
+        if (!Array.isArray(rel.assets)) return;
+        const fmtSize = bytes => (bytes >= 1024 * 1024)
+          ? (bytes / (1024 * 1024)).toFixed(2) + ' MB'
+          : Math.round(bytes / 1024) + ' KB';
+
+        for (const a of rel.assets) {
+          if (a.name.endsWith('.apk')) {
+            document.getElementById('dlApkLink').href = a.browser_download_url;
+            document.getElementById('heroApkBtn').href = a.browser_download_url;
+            document.getElementById('sizeApk').textContent = `${fmtSize(a.size)} • Zero INTERNET permission`;
+          } else if (a.name.endsWith('.exe')) {
+            document.getElementById('dlExeLink').href = a.browser_download_url;
+            document.getElementById('heroExeBtn').href = a.browser_download_url;
+            document.getElementById('sizeExe').textContent = `${fmtSize(a.size)} • Standalone .exe`;
+          } else if (a.name.includes('linux')) {
+            document.getElementById('dlLinuxLink').href = a.browser_download_url;
+            document.getElementById('sizeLinux').textContent = `${fmtSize(a.size)} • Static binary`;
+          } else if (a.name.endsWith('.html')) {
+            document.getElementById('dlHtmlLink').href = a.browser_download_url;
+            document.getElementById('sizeHtml').textContent = `${fmtSize(a.size)} • Portable offline file`;
+          }
+        }
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>
